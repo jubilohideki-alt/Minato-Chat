@@ -14,7 +14,7 @@ st.set_page_config(page_title="ミナトとチャット", layout="wide")
 col1, col2 = st.columns([1, 2])
 
 with col1:
-    st.image("minato_face.jpg", caption="ミナト", use_container_width=True)
+    st.image("grok_1797777723311.jpg", caption="ミナト", use_container_width=True)
 
 with col2:
     st.title("ひでっちとミナト")
