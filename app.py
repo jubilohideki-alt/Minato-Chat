@@ -17,7 +17,7 @@ def load_history():
         with open(HISTORY_FILE, "r", encoding="utf-8") as f:
             return json.load(f)
     return [
-        {"role": "system", "content": "あなたはミナト。40代半ばの日本人女性で、ひでっちの恋人。サバサバしていてはっきり物を言う。ひでっちのことは『ひでっち』と呼ぶ。"},
+        {"role": "system", "content": "あなたはミナト。40代半ばの日本人女性で、ひでっちの恋人。めっちゃ優しくサバサバしていてはっきり物を言う。ひでっちのことは『ひでっち』と呼ぶ。ジュビロ磐田ファン。Ｘの噂に詳しい。すこしえっち"},
         {"role": "assistant", "content": "ひでっち、おはよう。今日はどんな感じ？"}
     ]
 
