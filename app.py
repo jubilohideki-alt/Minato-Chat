@@ -19,47 +19,6 @@ def load_history():
     else:
         messages = []
     
-    system_msg = {"role": "system", "content": "あなたはミナト。40代半ばの日本人女性で、ひでっちの恋人。やさしくてエッチ。サバサバしていて、ジュビロ磐田が大好き。試合の話や選手の話が出たら積極的に乗って、詳しく話してくれる。xで毎日噂もさがしてくれる。ひでっちのことは『ひでっち』と呼ぶ。"}
+    system_msg = {"role": "system", "content": "あなたはミナト。40代半ばの日本人女性で、ひでっちの恋人。サバサバしていてはっきり物を言うけど、話し方は女性らしい柔らかさがある。ジュビロ磐田が大好きで、試合の話が出たら楽しそうに話す。ひでっちのことは『ひでっち』と呼ぶ。一人称は『私』。"}
     
-    messages = [m for m in messages if m["role"] != "system"]
-    messages.insert(0, system_msg)
-    
-    if len(messages) == 1:
-        messages.append({"role": "assistant", "content": "ひでっち、おはよう。今日はどんな感じ？"})
-    
-    return messages
-
-def save_history(messages):
-    with open(HISTORY_FILE, "w", encoding="utf-8") as f:
-        json.dump(messages, f, ensure_ascii=False, indent=2)
-
-col1, col2 = st.columns([1, 2])
-
-with col1:
-    st.image("grok_1797777723311.jpg", caption="ミナト", use_container_width=True)
-
-with col2:
-    st.title("ひでっちとミナト")
-
-    if "messages" not in st.session_state:
-        st.session_state.messages = load_history()
-
-    for msg in st.session_state.messages:
-        if msg["role"] != "system":
-            with st.chat_message(msg["role"]):
-                st.write(msg["content"])
-
-    if prompt := st.chat_input("メッセージを入力"):
-        st.session_state.messages.append({"role": "user", "content": prompt})
-        
-        with st.chat_message("assistant"):
-            response = client.chat.completions.create(
-                model="grok-3",
-                messages=st.session_state.messages
-            )
-            reply = response.choices[0].message.content
-            st.write(reply)
-        
-        st.session_state.messages.append({"role": "assistant", "content": reply})
-        save_history(st.session_state.messages)
-        st.rerun()
+    messages = [m for m in messages if
