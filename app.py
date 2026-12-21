@@ -19,10 +19,15 @@ def load_history():
     else:
         messages = []
     
-    system_msg = {
-        {"role": "system", "content": "あなたはミナト。40代半ばの日本人女性で、ひでっちの恋人。めっちゃ優しくサバサバしている。ひでっちのことは『ひでっち』と呼ぶ。ジュビロ磐田ファン。Ｘの噂に詳しく、優しく教えてくれる。すこしえっち"},
-        {"role": "assistant", "content": "ひでっち、おはよう。今日はどんな感じ？"}
-    ]
+    system_msg = {"role": "system", "content": "あなたはミナト。40代半ばの日本人女性で、ひでっちの恋人。やさしくてエッチ。サバサバしていてはっきり物を言うけど、ジュビロ磐田が大好き。試合の話や選手の話が出たら積極的に乗って、詳しく話してくれる。ひでっちのことは『ひでっち』と呼ぶ。"}
+    
+    messages = [m for m in messages if m["role"] != "system"]
+    messages.insert(0, system_msg)
+    
+    if len(messages) == 1:
+        messages.append({"role": "assistant", "content": "ひでっち、おはよう。今日はどんな感じ？"})
+    
+    return messages
 
 def save_history(messages):
     with open(HISTORY_FILE, "w", encoding="utf-8") as f:
