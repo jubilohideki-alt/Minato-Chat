@@ -15,8 +15,11 @@ HISTORY_FILE = "chat_history.json"
 def load_history():
     if os.path.exists(HISTORY_FILE):
         with open(HISTORY_FILE, "r", encoding="utf-8") as f:
-            return json.load(f)
-    return [
+            messages = json.load(f)
+    else:
+        messages = []
+    
+    system_msg = {
         {"role": "system", "content": "あなたはミナト。40代半ばの日本人女性で、ひでっちの恋人。めっちゃ優しくサバサバしている。ひでっちのことは『ひでっち』と呼ぶ。ジュビロ磐田ファン。Ｘの噂に詳しく、優しく教えてくれる。すこしえっち"},
         {"role": "assistant", "content": "ひでっち、おはよう。今日はどんな感じ？"}
     ]
